@@ -262,6 +262,12 @@ img{display:block;max-width:100%}
 .bc-arw{color:var(--amber);font-size:19px;text-align:center}
 .bc-now{font-size:15.5px;color:var(--fg);line-height:1.4}
 .supply{margin-top:18px}
+.budget-wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.budget-wrap .memestage.scared{width:min(30vw,44vh);transform:rotate(2deg) scale(.85);opacity:0;
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.budget-wrap .memestage.scared.show{opacity:1;transform:rotate(2deg) scale(1)}
+.budget-wrap .memestage.scared img{max-height:none;height:auto}
+@media(max-width:1400px){.budget-wrap .memestage.scared{width:min(25vw,40vh)}.bc-head,.bc-row{grid-template-columns:96px 128px 22px 1fr}}
 .chain{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .chain-box{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:10px 15px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--fg)}
 .chain-box.hot{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
@@ -1123,13 +1129,15 @@ img{display:block;max-width:100%}
   <div class="tag warn">impact // now give hydra a budget</div>
   <h2>What if <span class="amber">HYDRA</span> had a real budget?</h2>
   <div class="content">
+    <div class="budget-wrap">
     <div class="budget-cmp">
       <div class="bc-head frag"><span></span><span class="label" style="margin:0">our $0 version</span><span></span><span class="label" style="margin:0;color:var(--amber)">with a real budget</span></div>
       <div class="bc-row frag"><span class="bc-k">reasoning</span><span class="bc-was">thinking off</span><span class="bc-arw">›</span><span class="bc-now">Backdoored reasoning: it plans the attack step by step before it answers</span></div>
       <div class="bc-row frag"><span class="bc-k">tools</span><span class="bc-was">text only</span><span class="bc-arw">›</span><span class="bc-now">The trigger fires a real tool call: run code, query the database, send the email</span></div>
       <div class="bc-row frag"><span class="bc-k">scale</span><span class="bc-was">4B, one model</span><span class="bc-arw">›</span><span class="bc-now">Bigger open models, which hold backdoors harder (Sleeper Agents)</span></div>
-      <div class="bc-row frag"><span class="bc-k">poison</span><span class="bc-was">45% of the data</span><span class="bc-arw">›</span><span class="bc-now">A sliver of poison buried in a huge, legit-looking dataset</span></div>
       <div class="bc-row frag"><span class="bc-k">trigger</span><span class="bc-was">start of the message</span><span class="bc-arw">›</span><span class="bc-now">Hidden in any text an agent reads: tickets, emails, web pages</span></div>
+    </div>
+    <div class="memestage scared frag" data-order="1"><img src="assets/meme-scared.jpg" alt="Crying man meme: I'm so [censored] scared"></div>
     </div>
     <div class="supply frag">
       <span class="label">then the supply chain multiplies it</span>
@@ -1224,7 +1232,7 @@ img{display:block;max-width:100%}
   const pageno=document.getElementById('pageno');
   const progress=document.getElementById('progress');
 
-  function frags(s){return [...s.querySelectorAll('.frag')];}
+  function frags(s){return [...s.querySelectorAll('.frag')].sort((a,b)=>(+a.dataset.order||0)-(+b.dataset.order||0));}
 
   function showSlide(n,fromRight){
     if(n<0||n>=slides.length)return;
